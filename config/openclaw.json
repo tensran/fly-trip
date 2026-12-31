@@ -1,0 +1,52 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "loopback",
+    "port": 18791,
+    "auth": {
+      "mode": "token"
+    }
+  },
+  "agents": {
+    "defaults": {
+      "workspace": "/home/node/.openclaw/workspace",
+      "model": {
+        "primary": "opencode-go/deepseek-v4.1-flash"
+      },
+      "skills": [
+        "flyai"
+      ]
+    }
+  },
+  "tools": {
+    "deny": [
+      "browser",
+      "canvas",
+      "gateway",
+      "cron",
+      "message",
+      "sessions_spawn",
+      "sessions_send",
+      "web_search",
+      "web_fetch"
+    ],
+    "fs": {
+      "workspaceOnly": true
+    },
+    "exec": {
+      "host": "gateway",
+      "mode": "full",
+      "strictInlineEval": false,
+      "applyPatch": {
+        "workspaceOnly": true
+      }
+    }
+  },
+  "browser": {
+    "enabled": false
+  },
+  "logging": {
+    "file": "/home/node/.openclaw/logs/openclaw.log",
+    "level": "info"
+  }
+}
